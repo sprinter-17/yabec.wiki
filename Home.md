@@ -4,17 +4,26 @@ This repository contains all the code associated with my Ben Eater inspired 8 bi
 
 The main ways that this computer differs from Ben's are:
 * Memory addresses are 8 bits rather than 4; commands that require an address (or immediate value) are 2 bytes long
-* There are 2 addressable memory pages: program memory and store memory (roughly ROM and RAM)
+* There are 2 addressable memory pages: program memory and store memory (roughly ROM and RAM). Progam memory is only writable when the computer is in programming mode.
 * The microinstructions are 8 bit control words that are decoded into many control signals so that only 1 EEPROM is required
 * The ALU includes many additional operations: and, nand, or, nor, not, shift left and right, rotate left and right
 * It has 3 flags: zero, negative and carry
 * There are conditional skip to next command microinstructions that support complex branch operations
 * It has a stack pointer, allowing subroutine call, return, push and pop commands
 * The bus includes channels for reset and clock to simplify distribution of those signals
-* There is an integrated Arduino for programming, unit testing and debugging
+* There is an integrated Arduino for programming, unit testing and debugging. The Arduino can request the computer enter programming mode when the reset button is pressed. In programming mode the arduino controls the clock, can access the bus and can send instructions directly to the decode logic. It also has pins connected to flag registers and other modules for unit testing
 * It uses a compiler (written in Java) that can convert a simplified assembler syntax into machine code
 
 Some of the highlights of how these items are implemented are described below.
+
+## Coding levels
+
+YABEC includes 4 levels of program decomposition
+
+1. Programs are written in a simple assembly language inside the YABEC programmer. At this level statements are in a form such as `ld a, [b]`
+2. The compiler converts the program into a series of words which consist of a command followed by an optional byte of data (representing a value or address). The programmer uploads these words via the integrated Arduino. At this level the words are in the form `LDAI`.
+3. When the program is running, the commands are decoded by an EEPROM into between 3 and 8 microinstructions. These microinstructions are 1 byte values that encode the controls required by the various modules. A microinstruction may encode 'transfer program counter to memory address register'
+4. The microinstructions are decoded by hardware into control signals that are sent to the computer modules. Control signals might be 'enable A, load B'.
 
 ## Assembler
 
@@ -110,6 +119,8 @@ The following machine code commands are supported:
 ## Microinstructions
 
 Just as in Ben's design, each command is decoded into a series of microinstructions using an EEPROM. However in this design, each microinstruction is not stored as direct control signals. Instead it is a single byte instruction which is decoded in hardware into control signals. This allows a single EEPROM to handle a large number of control signals. However it also resulted in quite a few compromises to allow an instruction scheme that is easy to decode using demultiplexers.
+
+In order to limit the number of options that needed to be included in the instructions there are several controls that are automated rather than being explicitly defined as in Ben's design. For example, when the Program Counter is instructed to output its value to the bus it sets a D flip flop that automatically increments it on the next clock pulse. This avoids the need to have an explicit instruction to increment the program counter (as well as saving a clock cycle).
 
 The instructions are divided into a 2 bit category and 6 bit options as follows:
 
