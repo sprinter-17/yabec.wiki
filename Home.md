@@ -66,20 +66,20 @@ The language grammar is in ANTLR and can be viewed in the _YABEC Programmer_ cod
 
 ## Commands
 
-The following machine code commands are supported:
+The following machine code commands are supported (+ indicates requires a value in following byte):
 
 * **NOP** - No operation
 * **HALT** - Halt the clock and stop the program
 * **LDAB** - Load A with the value in B
 * **LDBA** - Load B with the value in A
-* **LDAV** - Load A with a constant value
-* **LDBV** - Load B with a constant value
-* **LDAD** - Load A from a fixed storage address
-* **LDBD** - Load B from a fixed storage address
+* **LDAV+** - Load A with a constant value
+* **LDBV+** - Load B with a constant value
+* **LDAD+** - Load A from a fixed storage address
+* **LDBD+** - Load B from a fixed storage address
 * **LDAI** - Load A from the storage address in B
 * **LDBI** - Load B from the storage address in A
-* **STAD** - Store A in a fixed memory address
-* **STBD** - Store B in a fixed memory address
+* **STAD+** - Store A in a fixed memory address
+* **STBD+** - Store B in a fixed memory address
 * **STAI** - Store A in the storage address in B
 * **STBI** - Store B in the storage address in A
 * **PUSHA** - Push A onto the stack
@@ -99,16 +99,16 @@ The following machine code commands are supported:
 * **NOT** - Set A to ~A
 * **TST** - Set the Z and N flags based on A
 * **CMP** - Set the Z, C and N flags based on A - B
-* **JMP** - Jump unconditionally
-* **BREQ** - Jump if the Z flag is set
-* **BRNE** - Jump if the Z flag is clear
-* **BRGT** - Jump if the Z and N flags are both clear
-* **BRGE** - Jump if the N flag is clear
-* **BRLT** - Jump if the N flag is set
-* **BRLE** - Jump if the Z or N flags are set
-* **BRCS** - Jump if the C flag is set
-* **BRCC** - Jump if the C flag is clear
-* **CALL** - Jump to a subroutine
+* **JMP+** - Jump unconditionally
+* **BREQ+** - Jump if the Z flag is set
+* **BRNE+** - Jump if the Z flag is clear
+* **BRGT+** - Jump if the Z and N flags are both clear
+* **BRGE+** - Jump if the N flag is clear
+* **BRLT+** - Jump if the N flag is set
+* **BRLE+** - Jump if the Z or N flags are set
+* **BRCS+** - Jump if the C flag is set
+* **BRCC+** - Jump if the C flag is clear
+* **CALL+** - Jump to a subroutine
 * **RET** - Return from a subroutine
 * **OUTC** - Clear the output display
 * **OUTAS** - Display A as a signed value
